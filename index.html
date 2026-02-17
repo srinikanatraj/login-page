@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login & Register</title>
+
+<style>
+
+/* ===== BACKGROUND ===== */
+body{
+    margin:0;
+    height:100vh;
+    font-family:Poppins, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#141e30,#243b55);
+}
+
+/* CARD */
+.container{
+    width:360px;
+    padding:30px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    color:white;
+    box-shadow:0 0 30px rgba(0,0,0,0.4);
+}
+
+/* TABS */
+.tabs{
+    display:flex;
+    margin-bottom:20px;
+}
+
+.tabs button{
+    flex:1;
+    padding:10px;
+    border:none;
+    background:transparent;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    border-bottom:2px solid transparent;
+}
+
+.tabs button.active{
+    border-bottom:2px solid #00eaff;
+}
+
+/* FORMS */
+.form{
+    display:none;
+}
+
+.form.active{
+    display:block;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+    background:rgba(255,255,255,0.2);
+    color:white;
+}
+
+button.submit{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(90deg,#00eaff,#0072ff);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button.submit:hover{
+    transform:scale(1.05);
+}
+
+.message{
+    text-align:center;
+    margin-top:10px;
+    font-weight:bold;
+}
+
+.success{color:#00ffcc;}
+.error{color:#ff6b6b;}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="tabs">
+<button id="loginTab" class="active" onclick="showForm('login')">Login</button>
+<button id="registerTab" onclick="showForm('register')">Register</button>
+</div>
+
+<!-- LOGIN -->
+<form id="loginForm" class="form active">
+<input type="text" id="loginUser" placeholder="Username" required>
+<input type="password" id="loginPass" placeholder="Password" required>
+<button class="submit">Login</button>
+</form>
+
+<!-- REGISTER -->
+<form id="registerForm" class="form">
+<input type="text" id="regUser" placeholder="Create Username" required>
+<input type="password" id="regPass" placeholder="Create Password" required>
+<button class="submit">Register</button>
+</form>
+
+<div id="message" class="message"></div>
+
+</div>
+
+<script>
+
+/* SWITCH TABS */
+function showForm(type){
+    document.querySelectorAll(".form").forEach(f=>f.classList.remove("active"));
+    document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+
+    if(type==="login"){
+        loginForm.classList.add("active");
+        loginTab.classList.add("active");
+    }else{
+        registerForm.classList.add("active");
+        registerTab.classList.add("active");
+    }
+}
+
+/* LOAD USERS */
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+/* REGISTER */
+document.getElementById("registerForm").addEventListener("submit",function(e){
+    e.preventDefault();
+
+    let username = regUser.value;
+    let password = regPass.value;
+
+    let exists = users.find(u=>u.username===username);
+
+    if(exists){
+        showMsg("⚠️ Username already exists","error");
+        return;
+    }
+
+    users.push({username,password});
+    localStorage.setItem("users",JSON.stringify(users));
+
+    showMsg("✅ Registration Successful! Now login.","success");
+    this.reset();
+    showForm("login");
+});
+
+/* LOGIN */
+document.getElementById("loginForm").addEventListener("submit",function(e){
+    e.preventDefault();
+
+    let username = loginUser.value;
+    let password = loginPass.value;
+
+    let validUser = users.find(
+        u=>u.username===username && u.password===password
+    );
+
+    if(validUser){
+        showMsg("🎉 Login Successful!","success");
+    }else{
+        showMsg("❌ Invalid credentials","error");
+    }
+});
+
+/* MESSAGE */
+function showMsg(text,type){
+    let msg=document.getElementById("message");
+    msg.innerHTML=text;
+    msg.className="message "+type;
+}
+
+</script>
+
+</body>
+</html>
