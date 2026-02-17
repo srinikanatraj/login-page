@@ -125,7 +125,13 @@ This project helps understand:
 
 ## 👨‍💻 Author
 
-**Srinika N**
+***Srinika N**
+UI/UX Designer • AI & ML Enthusiast
+
+📧 Email: [srinikanatraj@gmail.com](mailto:srinikanatraj@gmail.com)
+🔗 LinkedIn: https://www.linkedin.com/in/srinika-n-659771372/
+💻 GitHub: https://github.com/srinikanatraj
+
 
 
 ---
